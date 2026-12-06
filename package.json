@@ -2,7 +2,7 @@
   "name": "noditrivo",
   "displayName": "Noditrivo",
   "description": "Evidence-based change impact intelligence for VS Code",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "icon": "media/brand/noditrivo-icon-256.png",
   "private": false,
   "license": "MIT",
@@ -93,21 +93,35 @@
     }
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "check": "npm run build && node --test test/*.test.cjs",
+    "build": "tsc -p tsconfig.json && npm run build:mcp",
+    "check": "npm run build && node --test test/*.test.cjs && armotusitio-mcp-manifest dist/mcp.mjs dist/mcp-tools.json --check",
     "bench": "npm run build && node scripts/benchmark.cjs",
     "package": "npm run check && vsce package && node scripts/smoke-vsix.cjs",
-    "screenshots": "npm run build && node scripts/capture-readme-screenshots.cjs"
+    "screenshots": "npm run build && node scripts/capture-readme-screenshots.cjs",
+    "build:mcp": "tsc -p tsconfig.mcp.json && esbuild mcp/server.ts --bundle --platform=node --format=esm --target=node20 --outfile=dist/mcp.mjs --log-level=warning \"--banner:js=import { createRequire as __createRequire } from 'node:module'; const require = __createRequire(import.meta.url);\" && armotusitio-mcp-manifest dist/mcp.mjs dist/mcp-tools.json"
   },
   "devDependencies": {
+    "@armotusitio/mcp-kit": "^0.1.1",
     "@types/node": "^22.0.0",
     "@types/vscode": "^1.96.0",
     "@vscode/test-electron": "^3.1.0",
     "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.28.2",
     "playwright-core": "^1.65.0",
     "typescript": "^5.7.0"
   },
   "dependencies": {
     "yaml": "2.9.1"
+  },
+  "armotusitio": {
+    "mcp": {
+      "protocol": 1,
+      "command": "node",
+      "args": [
+        "dist/mcp.mjs",
+        "mcp"
+      ],
+      "tools": "dist/mcp-tools.json"
+    }
   }
 }

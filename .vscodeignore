@@ -3,6 +3,8 @@
 test/**
 docs/**
 src/**
+mcp/**
+tsconfig.mcp.json
 scripts/**
 tsconfig.json
 .gitignore
