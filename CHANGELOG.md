@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.0] — 2026-12-06
+- MCP server (`dist/mcp.mjs`, built with `@armotusitio/mcp-kit`): Lola in the ArmotuSitio IDE, Claude Code, Codex and any MCP client can run `noditrivo_analyze_change_impact`, the same offline, read-only analysis as the panel. Start it with `node dist/mcp.mjs mcp`.
+- The analysis pipeline moved to `src/core/pipeline.ts`, shared by the panel and the MCP server; the panel behaves as before.
+
 ## [0.1.1] — 2026-11-08
 - Add the Marketplace and Open VSX extension icon (the 0.1.0 listing was created without one).
 

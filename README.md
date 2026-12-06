@@ -82,6 +82,10 @@ Open this repository in VS Code, press **F5** to launch an Extension Development
 
 Use `HEAD` as baseline for tracked working-tree changes. You can provide another Git ref for comparisons. Untracked files and unsaved editors are included; aliases and transitive relations are not covered.
 
+## Use it from AI agents (MCP)
+
+Noditrivo ships an MCP server with one read-only tool, `noditrivo_analyze_change_impact`: the same offline analysis as the panel, against a Git baseline (default `HEAD`). In the ArmotuSitio IDE, Lola finds it on her own. In other clients, register `node <extension folder>/dist/mcp.mjs mcp` and start it from the repository folder or set `ARMOTUSITIO_PROJECT_ROOT`.
+
 ## Privacy & safety
 
 - Read-only by design. The extension does not write repository files, modify databases, deploy infrastructure or send code to hosted models.
